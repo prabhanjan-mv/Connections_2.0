@@ -1,0 +1,529 @@
+<html>
+<head>
+
+<title>Connections 2.0</title>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  align-items: center;
+  user-select: none;
+}
+
+body{
+
+background-color: rgb(30, 30, 30);
+color: white;
+align-items: center;
+justify-content: center;
+
+}
+
+.heading{
+
+background-color: rgb(95, 43, 144);
+height: 6%;
+max-height: 50px;
+font-size: 200%;
+text-align: center;
+overflow: hidden;
+
+}
+
+.container{
+
+padding: 24px 16px;
+display: flex;
+justify-content: center;
+align-items: center;
+padding-top: 5%;
+
+}
+
+.game-board {
+
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+  
+gap: 8px; 
+  
+width: 100%;
+max-width: 540px; 
+margin: 0 auto;
+
+}
+
+.word-card {
+ 
+display: flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+  
+aspect-ratio: 1 / 1; 
+
+font-size: clamp(11px, 3.2vw, 15px);
+font-weight: 700;
+text-align: center;
+text-transform: uppercase;
+overflow-wrap: break-word;
+padding: 8px;
+  
+background-color: #efefe6;
+color: #000000;
+border-radius: 6px;
+cursor: pointer;
+user-select: none;
+  
+
+transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+
+}
+
+.word-card.selected {
+
+    background-color: grey;
+
+}
+
+.word-card.correct-match {
+    background-color: #009b29;
+    color: white;
+}
+
+.button{
+
+display: flex;
+text-align: center;
+background-color: #efefe6;
+border-radius: 10px;
+color: #000000;
+width: 100%;
+max-width: 80px;
+cursor: pointer;
+user-select: none;
+aspect-ratio: 3 / 1;
+justify-content: center;
+align-items: center;
+
+}
+
+.button2{
+
+display: flex;
+text-align: center;
+background-color: plum;
+border-radius: 10px;
+color: #000000;
+width: 100%;
+max-width: 80px;
+cursor: pointer;
+user-select: none;
+aspect-ratio: 3 / 1;
+justify-content: center;
+align-items: center;
+
+}
+
+.Create_Page{
+
+    padding-top: 5%;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.inp {
+width: 100%;
+max-width: 300px;
+padding: 5px 7px;
+display: block;
+
+background-color: rgb(30, 30, 30);
+border-color: #efefe6;
+
+text-align: center;
+
+font-size: 16px;
+border: 1px solid #ccc;
+border-radius: 6px;
+outline: none;
+color: #efefe6;
+text-transform: uppercase;
+margin-bottom: 20px;
+  
+transition: border-color 0.2s;
+
+}
+
+.inp:focus {
+
+border-color: plum;
+
+}
+
+.Inputs {
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  
+    gap: 8px; 
+  
+    width: 100%;
+    max-width: 800px; 
+    margin: 0 auto;
+
+}
+
+#toast-notification {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgb(20, 20, 20);
+    background-color: plum;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(239, 239, 230, 0.15);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#toast-notification.show {
+    top: 70px;
+}
+
+</style>
+
+<script>
+
+function Create_Game() {
+    document.getElementById("Main").style.display = "none";
+    document.getElementById("Create_Page").style.display = "block";
+}
+
+function Confirm() {
+    var Data = [
+        {
+            cat: document.getElementById('C1').value.trim(),
+            words: [
+                document.getElementById('C1W1').value.trim(),
+                document.getElementById('C1W2').value.trim(),
+                document.getElementById('C1W3').value.trim(),
+                document.getElementById('C1W4').value.trim(),
+            ]
+        },
+        {
+            cat: document.getElementById('C2').value.trim(),
+            words: [
+                document.getElementById('C2W1').value.trim(),
+                document.getElementById('C2W2').value.trim(),
+                document.getElementById('C2W3').value.trim(),
+                document.getElementById('C2W4').value.trim(),
+            ]
+        },
+        {
+            cat: document.getElementById('C3').value.trim(),
+            words: [
+                document.getElementById('C3W1').value.trim(),
+                document.getElementById('C3W2').value.trim(),
+                document.getElementById('C3W3').value.trim(),
+                document.getElementById('C3W4').value.trim(),
+            ]
+        },
+        {
+            cat: document.getElementById('C4').value.trim(),
+            words: [
+                document.getElementById('C4W1').value.trim(),
+                document.getElementById('C4W2').value.trim(),
+                document.getElementById('C4W3').value.trim(),
+                document.getElementById('C4W4').value.trim(),
+            ]
+        }
+    ];
+
+    var stringData = JSON.stringify(Data);
+    var encodedData = btoa(unescape(encodeURIComponent(stringData)));
+    var shareableLink = window.location.origin + window.location.pathname + '?game=' + encodedData;
+
+    navigator.clipboard.writeText(shareableLink);
+    document.getElementById('link').style.display = 'flex';
+
+    Load_Game();
+}
+
+// GLOBAL VARIABLES
+var PData = [];
+var sel = 0;
+var selectedElms = [];
+var lives = 4;
+var solvedCategoriesCount = 0;
+
+function Load_Game() {
+    var urlParams = new URLSearchParams(window.location.search);
+    var gameToken = urlParams.get('game');
+
+    if (!gameToken) {
+        console.log("No custom game found in the link.");
+        return; 
+    }
+
+    var rawTextData = decodeURIComponent(escape(atob(gameToken)));
+    PData = JSON.parse(rawTextData);
+
+    var flatWordsList = [];
+    PData.forEach(function(group) {
+        group.words.forEach(function(word) {
+            flatWordsList.push(word.toUpperCase()); 
+        });
+    });
+
+    for (var i = flatWordsList.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = flatWordsList[i];
+        flatWordsList[i] = flatWordsList[j];
+        flatWordsList[j] = temp;
+    }
+
+    for (var k = 0; k < flatWordsList.length; k++) {
+        var targetId = 'WC' + (k + 1); 
+        document.getElementById(targetId).innerHTML = flatWordsList[k];
+    }
+}
+
+function Select(element) {
+    if (element.classList.contains("correct-match")) return;
+
+    if (element.classList.contains("selected")) {
+        element.classList.remove('selected');
+        sel--;
+    } else {
+        if (sel != 4) {
+            element.classList.add('selected');
+            sel++;
+        }
+    }
+}
+
+function Submit() {
+    var selectedElements = document.querySelectorAll('.word-card.selected');
+
+    if (selectedElements.length != 4) {
+        showToast("Select 4 Words");
+        return;
+    }
+
+    selectedElms = [];
+
+    selectedElements.forEach(function(el) {
+       
+        selectedElms.push(el);
+    });
+
+   
+    check();
+}
+
+function check() {
+    
+    var userWords = selectedElms.map(function(element) {
+        return element.innerHTML.trim().toUpperCase();
+    });
+
+    var matchingCategory = null;
+
+   
+    for (var i = 0; i < PData.length; i++) {
+        var currentCategory = PData[i];
+        var upperSourceWords = currentCategory.words.map(function(w) {
+            return w.toUpperCase();
+        });
+
+        var isMatch = userWords.length === upperSourceWords.length && 
+                      userWords.every(function(word) {
+                          return upperSourceWords.includes(word);
+                      });
+
+        if (isMatch) {
+            matchingCategory = currentCategory;
+            break;
+        }
+    }
+
+    if (matchingCategory) {
+
+        showToast("Correct! Category: " + matchingCategory.cat);
+
+        solvedCategoriesCount++;
+
+        selectedElms.forEach(function(element) {
+            element.classList.remove('selected');
+            element.classList.add('correct-match');
+            element.style.pointerEvents = 'none';   
+            element.style.order = -5 + solvedCategoriesCount; 
+        });
+
+        selectedElms = []; 
+        sel = 0; 
+
+        if (solvedCategoriesCount === 4) {
+
+            showToast("Ate and left no crumbs 🔥");
+            document.getElementById("Submit").style.display = "none";
+        }
+    } 
+   
+    else {
+        lives--;
+
+        var livesDisplay = document.getElementById("lives-display");
+        if (livesDisplay) {
+            var heartsArray = ["", "♥️", "♥️♥️", "♥️♥️♥️", "♥️♥️♥️♥️"];
+            livesDisplay.innerHTML = "Lives - " + (lives > 0 ? heartsArray[lives] : "☠️ Game Over ☠️");
+        }
+
+        showToast("Wrong combination");
+
+        selectedElms.forEach(function(element) {
+            element.classList.remove('selected');
+        });
+        
+        selectedElms = [];
+        sel = 0; 
+
+        if (lives <= 0) {
+            showToast("Better Luck Next Time");
+            document.getElementById("Submit").style.display = "none";
+        }
+
+    }
+}
+
+function showToast(message) {
+    var toast = document.getElementById("toast-notification");
+    
+    toast.innerHTML = message;
+    toast.style.display = "block";
+    
+    setTimeout(function() {
+        toast.classList.add("show");
+    }, 10);
+
+    // Slide it back up after 2 seconds
+    setTimeout(function() {
+        toast.classList.remove("show");
+    }, 2000);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('game')) {
+        document.getElementById("Create_Page").style.display = "none";
+        document.getElementById("Main").style.display = "block";
+        Load_Game(); 
+    }
+
+});
+
+
+</script>
+
+</head>
+
+<body>
+
+<div id="toast-notification" style="display: none;"></div>
+
+<div class="heading">Connections 2.0</div>
+
+<div id="Main" style="display: none;">
+
+    <div style="display: flex; justify-content: right; align-items: center; padding-right: 5px; padding-top: 5px;"> <div class="button2" onclick="Create_Game()"> Create </div> </div>
+
+    <div class="container">
+    
+        <div class="game-board" id="board">
+      
+            <div class="word-card" id="WC1" onclick="Select(this)"></div>
+            <div class="word-card" id="WC2" onclick="Select(this)"></div>
+            <div class="word-card" id="WC3" onclick="Select(this)"></div>
+            <div class="word-card" id="WC4" onclick="Select(this)"></div>
+      
+            <div class="word-card" id="WC5" onclick="Select(this)"></div>
+            <div class="word-card" id="WC6" onclick="Select(this)"></div>
+            <div class="word-card" id="WC7" onclick="Select(this)"></div>
+            <div class="word-card" id="WC8" onclick="Select(this)"></div>
+      
+            <div class="word-card" id="WC9" onclick="Select(this)"></div>
+            <div class="word-card" id="WC10" onclick="Select(this)"></div>
+            <div class="word-card" id="WC11" onclick="Select(this)"></div>
+            <div class="word-card" id="WC12" onclick="Select(this)"></div>
+            
+            <div class="word-card" id="WC13" onclick="Select(this)"></div>
+            <div class="word-card" id="WC14" onclick="Select(this)"></div>
+            <div class="word-card" id="WC15" onclick="Select(this)"></div>
+            <div class="word-card" id="WC16" onclick="Select(this)"></div>
+      
+        </div>
+
+    </div>
+
+    <div id="lives-display" style="display: flex; justify-content: center; align-items: center; font-size: 16px; padding-bottom: 15px;"> Lives - ♥️♥️♥️♥️ </div>
+
+    <div style="display: flex; justify-content: center; align-items: center;"> <div class="button" id="Submit" onclick="Submit()"> Submit </div> </div>
+
+</div>
+
+<div id="Create_Page">
+
+    <div class="Create_Page">
+
+        <div style="font-size: 20px; margin-left: 5%; margin-bottom: 20px;"> Enter the category name and the words- </div>
+
+        <div class="Inputs">
+
+            <input class="inp" id="C1" placeholder="Category 1"> 
+                <input class="inp" id="C1W1" placeholder="Word 1">
+                <input class="inp" id="C1W2" placeholder="Word 2">
+                <input class="inp" id="C1W3" placeholder="Word 3">
+                <input class="inp" id="C1W4" placeholder="Word 4">
+        
+            <input class="inp" id="C2" placeholder="Category 2">
+                <input class="inp" id="C2W1" placeholder="Word 1">
+                <input class="inp" id="C2W2" placeholder="Word 2">
+                <input class="inp" id="C2W3" placeholder="Word 3">
+                <input class="inp" id="C2W4" placeholder="Word 4">            
+        
+            <input class="inp" id="C3" placeholder="Category 3">
+                <input class="inp" id="C3W1" placeholder="Word 1">
+                <input class="inp" id="C3W2" placeholder="Word 2">
+                <input class="inp" id="C3W3" placeholder="Word 3">
+                <input class="inp" id="C3W4" placeholder="Word 4">
+        
+            <input class="inp" id="C4" placeholder="Category 4">
+                <input class="inp" id="C4W1" placeholder="Word 1">
+                <input class="inp" id="C4W2" placeholder="Word 2">
+                <input class="inp" id="C4W3" placeholder="Word 3">
+                <input class="inp" id="C4W4" placeholder="Word 4">
+
+        </div>
+
+        <div style="display: flex; justify-content: center; align-items: center;"> <div class="button" onclick="Confirm()"> Confirm </div> </div>
+
+        <div style="display: none; justify-content: center; align-items: center; padding-top: 10px;" id="link">Link copied to clipboard!</div>
+
+    </div>
+
+</div>
+
+</body>
+
+
+</html>
