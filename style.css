@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  align-items: center;
+  user-select: none;
+}
+
+body{
+
+background-color: rgb(30, 30, 30);
+color: white;
+align-items: center;
+justify-content: center;
+
+}
+
+.heading{
+
+background-color: rgb(95, 43, 144);
+height: 6%;
+max-height: 50px;
+font-size: 200%;
+text-align: center;
+overflow: hidden;
+
+}
+
+.container{
+
+padding: 24px 16px;
+display: flex;
+justify-content: center;
+align-items: center;
+padding-top: 5%;
+
+}
+
+.game-board {
+
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+  
+gap: 8px; 
+  
+width: 100%;
+max-width: 540px; 
+margin: 0 auto;
+
+}
+
+.word-card {
+ 
+display: flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+  
+aspect-ratio: 1 / 1; 
+
+font-size: clamp(11px, 3.2vw, 15px);
+font-weight: 700;
+text-align: center;
+text-transform: uppercase;
+overflow-wrap: break-word;
+padding: 8px;
+  
+background-color: #efefe6;
+color: #000000;
+border-radius: 6px;
+cursor: pointer;
+user-select: none;
+  
+
+transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+
+}
+
+.word-card.selected {
+
+    background-color: grey;
+
+}
+
+.word-card.correct-match {
+    background-color: #009b29;
+    color: white;
+}
+
+.button{
+
+display: flex;
+text-align: center;
+background-color: #efefe6;
+border-radius: 10px;
+color: #000000;
+width: 100%;
+max-width: 80px;
+cursor: pointer;
+user-select: none;
+aspect-ratio: 3 / 1;
+justify-content: center;
+align-items: center;
+
+}
+
+.button2{
+
+display: flex;
+text-align: center;
+background-color: plum;
+border-radius: 10px;
+color: #000000;
+width: 100%;
+max-width: 80px;
+cursor: pointer;
+user-select: none;
+aspect-ratio: 3 / 1;
+justify-content: center;
+align-items: center;
+
+}
+
+.Create_Page{
+
+    padding-top: 5%;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.inp {
+width: 100%;
+max-width: 300px;
+padding: 5px 7px;
+display: block;
+
+background-color: rgb(30, 30, 30);
+border-color: #efefe6;
+
+text-align: center;
+
+font-size: 16px;
+border: 1px solid #ccc;
+border-radius: 6px;
+outline: none;
+color: #efefe6;
+text-transform: uppercase;
+margin-bottom: 20px;
+  
+transition: border-color 0.2s;
+
+}
+
+.inp:focus {
+
+border-color: plum;
+
+}
+
+.Inputs {
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  
+    gap: 8px; 
+  
+    width: 100%;
+    max-width: 800px; 
+    margin: 0 auto;
+
+}
+
+#toast-notification {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgb(20, 20, 20);
+    background-color: plum;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(239, 239, 230, 0.15);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#toast-notification.show {
+    top: 70px;
+}
